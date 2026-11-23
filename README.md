@@ -1,6 +1,9 @@
-# tn-elections-mcp
+# TN Elections MCP: Tennessee campaign finance and candidate filings for AI assistants
 
-MCP server for Tennessee elections: county campaign finance (EasyVote), state campaign finance (tncamp), Sumner County PDF-based disclosures, and Secretary of State candidate filings.
+- **What:** An MCP server with 22 tools over public Tennessee election data: county campaign finance from EasyVote portals (14 counties), state campaign finance from tncamp, Sumner County disclosures, and official candidate filings from the Secretary of State.
+- **For:** Anyone researching Tennessee candidates and campaign money with Claude or another MCP client. Alex Reynolds builds and maintains it. Next steps are tracked privately.
+- **Runs:** As a local stdio server from the `tn-elections-mcp` npm package (`npx tn-elections-mcp`). A change reaches users when a new version is published to npm. Data comes live from ecf-api.easyvoteapp.com, apps.tn.gov/tncamp, votesumnertn.org and sos.tn.gov. An optional `GEMINI_API_KEY` lets `get_sumner_report` read Sumner PDFs through Gemini Flash.
+- **Status:** Live (2026-11-23). npm shows version 0.7.1. The last code change was 2026-10-24.
 
 ## Data Sources
 
@@ -49,6 +52,8 @@ Excel files from `sos.tn.gov/elections`. Official candidate filing lists for sta
 npm install -g tn-elections-mcp
 ```
 
+Requires **Node.js >= 20**.
+
 Or use with Claude Code:
 ```bash
 claude mcp add tn-elections -- npx tn-elections-mcp
@@ -59,20 +64,22 @@ For Sumner County PDF extraction, add the Gemini API key:
 claude mcp add tn-elections --env GEMINI_API_KEY=your_key -- npx tn-elections-mcp
 ```
 
-Or in `.claude.json`:
+Or add it to your MCP client config:
 ```json
 {
-  "tn-elections": {
-    "command": "npx",
-    "args": ["tn-elections-mcp"],
-    "env": {
-      "GEMINI_API_KEY": "your-key-here"
+  "mcpServers": {
+    "tn-elections": {
+      "command": "npx",
+      "args": ["-y", "tn-elections-mcp"],
+      "env": {
+        "GEMINI_API_KEY": "your-key-here"
+      }
     }
   }
 }
 ```
 
-Without the Gemini key, `get_sumner_report` falls back to returning PDF page images for Claude to read directly.
+The key is optional. Without it, `get_sumner_report` falls back to returning PDF page images for Claude to read directly.
 
 ## Development
 
