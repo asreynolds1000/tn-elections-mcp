@@ -15,7 +15,9 @@ import { join } from 'path'
 import { tmpdir } from 'os'
 import type { SumnerReportData } from '../types.js'
 
-const GEMINI_MODEL = 'gemini-2.5-flash'
+// Google retired gemini-2.5-flash on 2026-12-01 and now answers that name with 3.5 Flash-Lite,
+// with no error. On real Sumner filings Flash-Lite dropped digits ($1,250 read as $250).
+const GEMINI_MODEL = 'gemini-3.6-flash'
 const MAX_PDF_SIZE = 10 * 1024 * 1024
 
 const reportCache = new Map<string, { data: SumnerReportData; timestamp: number }>()
@@ -186,6 +188,7 @@ async function extractViaGemini(pdfBuffer: Buffer, reportName: string): Promise<
     generationConfig: {
       temperature: 0.1,
       maxOutputTokens: 65536,
+      // Keep thinking off: with it on, 3.6 Flash misread an expenditure total by $25,000.
       thinkingConfig: { thinkingBudget: 0 },
     },
   }
