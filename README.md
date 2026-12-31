@@ -52,7 +52,7 @@ Excel files from `sos.tn.gov/elections`. Official candidate filing lists for sta
 npm install -g tn-elections-mcp
 ```
 
-Requires **Node.js >= 20**.
+Requires **Node.js 22.12 or later**.
 
 Or use with Claude Code:
 ```bash
